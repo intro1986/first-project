@@ -75,6 +75,81 @@ h1 {
   color: #494437;
 }
 
+.application {
+  max-width: 31rem;
+  margin-top: 1.75rem;
+}
+
+.application > p:first-child {
+  margin: 0 0 0.875rem;
+}
+
+.application-fields {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.application label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.application label span {
+  font-weight: 400;
+}
+
+.application input,
+.application button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #aa9478;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+.application input {
+  width: 100%;
+  min-width: 0;
+  background: #fffcf6;
+  color: inherit;
+}
+
+.application button {
+  justify-self: start;
+  background: #5b3e29;
+  color: #fffcf6;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.application button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.application-status,
+.application-error {
+  margin: 0.375rem 0 0;
+}
+
+.application-status:empty {
+  margin: 0;
+}
+
+.application-error,
+.application-status[data-error] {
+  color: #8c2820;
+}
+
+.application input[aria-invalid="true"] {
+  border-color: #8c2820;
+}
+
 .photographs {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

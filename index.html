@@ -6,6 +6,7 @@
   <title>Выставка «Улитки» в Твери</title>
   <meta name="description" content="Выставка «Улитки» в Твери. 31 декабря, 10:00–22:00. Вход свободный.">
   <link rel="stylesheet" href="styles.css">
+  <script src="application.js" defer></script>
 </head>
 <body>
   <main class="exhibition">
@@ -23,6 +24,29 @@
         <strong>Вход свободный, билеты не нужны.</strong>
         <span>Можно прийти без заявки.</span>
       </p>
+
+      <form class="application" action="/api/applications" method="post" novalidate
+        aria-label="Заявка на посещение выставки">
+        <p>Планируете прийти? Оставьте заявку, чтобы организатор знал о вашем визите.</p>
+        <fieldset class="application-fields">
+          <div>
+            <label for="name">Имя <span>(обязательно)</span></label>
+            <input id="name" name="name" autocomplete="given-name" maxlength="200" required
+              aria-describedby="name-error">
+            <p class="application-error" id="name-error" hidden>Введите имя.</p>
+          </div>
+          <div>
+            <label for="patronymic">Отчество</label>
+            <input id="patronymic" name="patronymic" autocomplete="additional-name" maxlength="200">
+          </div>
+          <div>
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="200">
+          </div>
+          <button type="submit">Оставить заявку</button>
+        </fieldset>
+        <p class="application-status" role="status"></p>
+      </form>
     </div>
 
     <div class="photographs">
