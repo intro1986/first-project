@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ulitki-tver
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: node --check server.mjs && node --check application.js
+    startCommand: node server.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: '24.22.1'
+      - key: HOST
+        value: '0.0.0.0'
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
