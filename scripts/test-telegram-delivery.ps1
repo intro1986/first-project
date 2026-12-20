@@ -1,11 +1,15 @@
-#requires -Version 7.0
+﻿#requires -Version 5.1
 [CmdletBinding()]
 param([switch]$NewToken)
 
 $ErrorActionPreference = 'Stop'
 
-if (-not $IsWindows) {
+if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
     throw 'Запустите проверку в Windows. Для хранения токена используется защита профиля Windows.'
+}
+
+if ($PSVersionTable.PSEdition -eq 'Desktop') {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 }
 
 $settingsDirectory = Join-Path $env:LOCALAPPDATA 'SnailExhibition'
@@ -13,6 +17,7 @@ $tokenFile = Join-Path $settingsDirectory 'telegram-token.clixml'
 $saveToken = $NewToken -or -not (Test-Path -LiteralPath $tokenFile)
 
 if ($saveToken) {
+    Write-Host 'Шаг 1 из 3. Скопируйте токен нового бота из переписки с @BotFather в Telegram.'
     $secret = Read-Host 'Вставьте токен из BotFather. Ввод скрыт' -AsSecureString
     $credential = [pscredential]::new('TelegramBot', $secret)
 } else {
@@ -30,7 +35,7 @@ function Invoke-TelegramBotApi {
     try {
         $response = Invoke-RestMethod -Method Post -Uri "https://api.telegram.org/bot$token/$Method" `
             -ContentType 'application/json; charset=utf-8' -Body (ConvertTo-Json -InputObject $Payload -Compress) `
-            -TimeoutSec 25 -MaximumRedirection 0 -Verbose:$false -Debug:$false
+            -TimeoutSec 25 -MaximumRedirection 0 -UseBasicParsing -Verbose:$false -Debug:$false
     } catch {
         # The original HTTP error can include the request URL, which contains the token.
         $status = [int]$_.Exception.Response.StatusCode
@@ -55,7 +60,10 @@ if ($saveToken) {
 }
 
 $startCode = [guid]::NewGuid().ToString('N')
-Write-Host "Откройте эту ссылку в Telegram со своего аккаунта и нажмите «Старт»: https://t.me/$($bot.username)?start=$startCode"
+$startUrl = "https://t.me/$($bot.username)?start=$startCode"
+Write-Host 'Шаг 2 из 3. В открывшемся чате Telegram нажмите «Старт» под аккаунтом организатора.'
+Write-Host "Если чат не открылся, скопируйте эту ссылку в браузер: $startUrl"
+Start-Process $startUrl -ErrorAction SilentlyContinue
 Write-Host 'Проверка ждёт до пяти минут.'
 
 $deadline = [datetime]::UtcNow.AddMinutes(5)
@@ -70,7 +78,7 @@ while ([datetime]::UtcNow -lt $deadline) {
                 chat_id = $message.chat.id
                 text = 'Выставка «Улитки». Это тестовое сообщение для проверки доставки организатору.'
             }
-            Write-Host 'Telegram принял сообщение. Проверьте, появилось ли оно в личном чате с ботом.'
+            Write-Host 'Шаг 3 из 3. Проверьте, появилось ли тестовое сообщение в личном чате с ботом.'
             return
         }
     }
