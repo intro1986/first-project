@@ -3,8 +3,9 @@
 }
 
 body {
+  --paper-color: #f6f0e4;
   margin: 0;
-  background: #f6f0e4;
+  background: var(--paper-color);
   color: #29271e;
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 1rem;
@@ -95,7 +96,7 @@ h1 {
   grid-column: 6 / -1;
   grid-row: 2 / 4;
   min-width: 0;
-  border: 0.375rem solid #f6f0e4;
+  border: 0.375rem solid var(--paper-color);
 }
 
 @media (min-width: 52rem) {
