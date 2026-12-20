@@ -63,6 +63,7 @@ async function acceptApplication(request, response, { telegramToken, organizerCh
   }
 
   if (!telegramToken || !organizerChatId) {
+    console.error('Telegram delivery is missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID.');
     return respond(response, 503, { error: 'delivery_unavailable' });
   }
 
@@ -76,8 +77,10 @@ async function acceptApplication(request, response, { telegramToken, organizerCh
     if (telegram.ok && (await telegram.json())?.ok === true) {
       return respond(response, 200, { ok: true });
     }
-  } catch {
-    return respond(response, 502, { error: 'delivery_failed' });
+    console.error('Telegram did not confirm application delivery. HTTP status:', telegram.status);
+  } catch (error) {
+    const reason = error?.name === 'TimeoutError' ? 'Request timed out.' : 'Request or response failed.';
+    console.error('Could not send application to Telegram.', reason);
   }
   return respond(response, 502, { error: 'delivery_failed' });
 }

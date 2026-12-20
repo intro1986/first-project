@@ -33,7 +33,9 @@ test('заявка только с именем приходит одним со
     return Response.json({ ok: true, result: { message_id: 1 } });
   });
 
-  assert.equal((await submitApplication(url, { name: 'Анна' })).status, 200);
+  const response = await submitApplication(url, { name: 'Анна' });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true });
   assert.deepEqual(messages, [{
     chat_id: '12345',
     text: 'Заявка на выставку «Улитки»\nИмя: Анна',
