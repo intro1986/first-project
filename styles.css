@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f0e4;
+  color: #29271e;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.exhibition {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: min(100%, 92rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 5rem);
+}
+
+.event-type {
+  margin: 0 0 0.75rem;
+  color: #755132;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.5rem, 8.4vw, 8.5rem);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 1.05;
+}
+
+.intro {
+  max-width: 30ch;
+  margin: 1.5rem 0 2rem;
+  color: #494437;
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  text-wrap: pretty;
+}
+
+.visit-details {
+  padding-block: 0.875rem;
+  border-block: 1px solid #aa9478;
+}
+
+.visit-details p {
+  margin: 0;
+}
+
+.city {
+  color: #755132;
+  font-weight: 700;
+}
+
+.schedule {
+  font-size: clamp(1.125rem, 2.1vw, 1.5rem);
+  font-weight: 700;
+}
+
+.admission {
+  margin: 1rem 0 0;
+}
+
+.admission span {
+  display: block;
+  color: #494437;
+}
+
+.photographs {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1.8rem auto;
+}
+
+.photographs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-main {
+  grid-column: 1 / 12;
+  grid-row: 1 / 3;
+}
+
+.photo-detail {
+  grid-column: 6 / -1;
+  grid-row: 2 / 4;
+  min-width: 0;
+  border: 0.375rem solid #f6f0e4;
+}
+
+@media (min-width: 52rem) {
+  .exhibition {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    min-height: 100vh;
+  }
+
+  .photographs {
+    grid-template-rows: auto 3rem auto;
+  }
+
+  .photo-detail {
+    grid-column-start: 8;
+    border-width: 0.5rem;
+  }
+}
